@@ -39,7 +39,9 @@ jobs:
           git add forecasting_gold/predictions.db
           git commit -m "data: score gold prediction and forecast tomorrow" || echo "No changes to commit"
           for i in 1 2 3 4 5; do
-            git pull --no-rebase -X ours origin main && git push origin main && break
+            git pull --no-rebase -X ours origin main && git push origin main && exit 0
             echo "Push attempt $i failed, retrying..."
             sleep $((RANDOM % 10 + 5))
           done
+          echo "::error::could not push after 5 attempts"
+          exit 1
