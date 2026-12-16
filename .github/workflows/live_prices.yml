@@ -2,7 +2,7 @@ name: Live Gold & Brent Price Tracker
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '23 * * * *'  # off the full hour: GitHub delays/drops ':00' runs most
   workflow_dispatch:
 
 concurrency:
